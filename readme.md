@@ -81,7 +81,7 @@ Las reglas de Firestore permiten la lectura pública del catálogo y restringen 
 
 ## Autor
 
-Diego David Coronado Lozano
+Jean Coronado
 
 Aprendiz de Análisis y Desarrollo de Software — SENA
 
