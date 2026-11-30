@@ -1,0 +1,21 @@
+import{C as e,a as t,c as n,d as r,f as i,g as a,h as o,i as s,n as c,o as l,p as u,r as d,s as f,t as p,x as m,y as h}from"./firebase-Ci76xUrI.js";e((()=>{d(),a(),s();var e=document.getElementById(`panelAdmin`),g=document.getElementById(`estadoAcceso`),_=document.getElementById(`formularioProducto`),v=document.getElementById(`tablaProductos`),y=document.getElementById(`productoId`),b=document.getElementById(`nombre`),x=document.getElementById(`descripcion`),S=document.getElementById(`precio`),C=document.getElementById(`categoria`),w=document.getElementById(`imagen`),T=document.getElementById(`mensajeProducto`),E=document.getElementById(`tituloFormulario`),D=document.getElementById(`cancelarEdicion`),O=document.getElementById(`cerrarSesion`),k=document.getElementById(`totalProductos`),A=document.getElementById(`totalCategorias`),j=i(c,`productos`),M=!1;h(p,async t=>{if(M=!1,e.hidden=!0,!t)window.location.href=`login.html`;else try{if(!(await f(u(c,`administradores`,t.uid))).exists()){alert(`No tienes permisos de administrador.`),window.location.href=`index.html`;return}if(p.currentUser?.uid!==t.uid)return;M=!0,g.hidden=!0,e.hidden=!1,N()}catch(e){console.error(e),g.textContent=`Error al verificar los permisos.`}});async function N(){try{let e=await n(j);v.innerHTML=``;let t=new Set;k.textContent=e.size,e.forEach(e=>{let n=e.data();t.add(n.categoria);let r=document.createElement(`tr`);r.innerHTML=`
+                <td><img alt="Producto"></td>
+                <td class="nombre-producto"></td>
+                <td class="categoria-producto"></td>
+                <td class="precio-producto"></td>
+                <td>
+                    <button class="btn-editar">
+                        Editar
+                    </button>
+
+                    <button class="btn-eliminar">
+                        Eliminar
+                    </button>
+                </td>
+            `,r.querySelector(`img`).src=n.imagen,r.querySelector(`.nombre-producto`).textContent=n.nombre,r.querySelector(`.categoria-producto`).textContent=n.categoria,r.querySelector(`.precio-producto`).textContent=`$`+Number(n.precio).toLocaleString(`es-CO`),r.querySelector(`.btn-editar`).addEventListener(`click`,()=>{P(e.id,n)}),r.querySelector(`.btn-eliminar`).addEventListener(`click`,()=>{F(e.id)}),v.appendChild(r)}),A.textContent=t.size,e.empty&&(v.innerHTML=`
+                <tr>
+                    <td colspan="5">
+                        No hay productos registrados.
+                    </td>
+                </tr>
+            `)}catch(e){console.error(e),T.textContent=`Error al cargar los productos.`}}_.addEventListener(`submit`,async e=>{if(e.preventDefault(),!M)return;let n={nombre:b.value.trim(),descripcion:x.value.trim(),precio:Number(S.value),categoria:C.value,imagen:w.value.trim()};if(n.nombre===``||n.descripcion===``||n.categoria===``||n.imagen===``)T.textContent=`Completa todos los campos.`;else if(!Number.isFinite(n.precio)||n.precio<=0)T.textContent=`El precio debe ser mayor que cero.`;else{try{let e=new URL(n.imagen);if(e.protocol!==`https:`&&e.protocol!==`http:`)throw Error(`URL no válida`)}catch{T.textContent=`Ingresa una URL de imagen válida.`;return}try{y.value===``?(await t(j,{...n,fechaCreacion:o()}),T.textContent=`Producto agregado correctamente.`):(await r(u(c,`productos`,y.value),n),T.textContent=`Producto actualizado correctamente.`),I(),await N()}catch(e){console.error(e),T.textContent=`Error al guardar el producto.`}}});function P(e,t){y.value=e,b.value=t.nombre,x.value=t.descripcion,S.value=t.precio,C.value=t.categoria,w.value=t.imagen,E.textContent=`Editar producto`,D.hidden=!1,T.textContent=``,_.scrollIntoView({behavior:`smooth`,block:`center`})}async function F(e){if(M&&confirm(`¿Estás seguro de eliminar este producto?`))try{await l(u(c,`productos`,e)),y.value===e&&I(),T.textContent=`Producto eliminado correctamente.`,await N()}catch(e){console.error(e),T.textContent=`Error al eliminar el producto.`}}function I(){_.reset(),y.value=``,E.textContent=`Agregar producto`,D.hidden=!0}D.addEventListener(`click`,()=>{I(),T.textContent=``}),O.addEventListener(`click`,async()=>{try{await m(p),window.location.href=`login.html`}catch(e){console.error(e),alert(`No se pudo cerrar la sesión.`)}})}))();

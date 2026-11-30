@@ -36,27 +36,40 @@
 
             </div>
 
-            <div class="nav-buttons" id="botonesUsuario" hidden>
+          <div class="nav-buttons" id="botonesUsuario" hidden>
 
-                <span id="nombreUsuario" class="nombre-usuario"></span>
+    <div class="perfil-usuario">
 
-                <button type="button" id="cerrarSesion" class="btn-logout">
-                    Cerrar sesión
-                </button>
+        <span id="nombreUsuario" class="nombre-usuario"></span>
 
-            </div>
+        <span id="rolUsuario" class="rol-usuario"></span>
 
+    </div>
+
+    <a href="admin.html" id="botonAdmin" class="btn-admin" hidden>
+        Panel de administración
+    </a>
+
+    <button type="button" id="cerrarSesion" class="btn-logout">
+        Cerrar sesión
+    </button>
+
+</div>
         </nav>
     </header>
 
-    <!-- INICIO -->
     <main>
 
+        <!-- INICIO -->
         <section class="hero" id="inicio">
+
             <div class="hero-content container">
 
                 <div class="hero-text">
-                    <span class="hero-label">BIENVENIDO AL MUNDO GAMER</span>
+
+                    <span class="hero-label">
+                        BIENVENIDO AL MUNDO GAMER
+                    </span>
 
                     <h1>
                         LLEVA TU JUEGO
@@ -72,25 +85,35 @@
                     <a href="#catalogo" class="btn-primary">
                         Explorar productos
                     </a>
+
                 </div>
 
                 <div class="hero-image">
+
                     <img
                         src="https://images.unsplash.com/photo-1593305841991-05c297ba4575?w=900"
                         alt="Estación de videojuegos gamer"
                     >
+
                 </div>
 
             </div>
+
         </section>
 
         <!-- CATEGORIAS -->
         <section class="categories container" id="categorias">
 
             <div class="section-heading">
-                <span class="section-tag">EXPLORA NUESTRA TIENDA</span>
+
+                <span class="section-tag">
+                    EXPLORA NUESTRA TIENDA
+                </span>
+
                 <h2>Explora por <span>categorías</span></h2>
+
                 <p>Encuentra los accesorios ideales para tu setup.</p>
+
             </div>
 
             <div class="category-grid">
@@ -119,79 +142,24 @@
 
         </section>
 
-        <!-- CATALOGO -->
+        <!-- CATALOGO DINAMICO -->
         <section class="products container" id="catalogo">
 
             <div class="section-heading">
-                <span class="section-tag">EQUÍPATE PARA GANAR</span>
+
+                <span class="section-tag">
+                    EQUÍPATE PARA GANAR
+                </span>
+
                 <h2>Productos <span>destacados</span></h2>
+
                 <p>Conoce algunos de nuestros productos gamer.</p>
+
             </div>
 
-            <div class="products-grid">
+            <div class="products-grid" id="listaProductos">
 
-                <!-- PRODUCTO 1 -->
-                <article class="product-card">
-                    <div class="product-image">
-                        <span class="product-tag">DESTACADO</span>
-                        <img
-                            src="https://images.unsplash.com/photo-1595225476474-87563907a212?w=600"
-                            alt="Teclado mecánico gamer"
-                        >
-                    </div>
-
-                    <div class="product-info">
-                        <span class="product-category">TECLADOS</span>
-                        <h3>Teclado Mecánico RGB</h3>
-                        <p>Teclado gamer con iluminación RGB.</p>
-                        <div class="product-bottom">
-                            <strong>$189.900</strong>
-                            <a href="login.html">Ver producto</a>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- PRODUCTO 2 -->
-                <article class="product-card">
-                    <div class="product-image">
-                        <span class="product-tag">POPULAR</span>
-                        <img
-                            src="https://images.unsplash.com/photo-1527814050087-3793815479db?w=600"
-                            alt="Mouse gamer"
-                        >
-                    </div>
-
-                    <div class="product-info">
-                        <span class="product-category">MOUSE</span>
-                        <h3>Mouse Gamer Pro</h3>
-                        <p>Precisión y velocidad para tus partidas.</p>
-                        <div class="product-bottom">
-                            <strong>$89.900</strong>
-                            <a href="login.html">Ver producto</a>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- PRODUCTO 3 -->
-                <article class="product-card">
-                    <div class="product-image">
-                        <span class="product-tag">NOVEDAD</span>
-                        <img
-                            src="https://images.unsplash.com/photo-1599669454699-248893623440?w=600"
-                            alt="Audífonos gamer"
-                        >
-                    </div>
-
-                    <div class="product-info">
-                        <span class="product-category">AUDÍFONOS</span>
-                        <h3>Headset Gaming</h3>
-                        <p>Sonido envolvente y gran comodidad.</p>
-                        <div class="product-bottom">
-                            <strong>$149.900</strong>
-                            <a href="login.html">Ver producto</a>
-                        </div>
-                    </div>
-                </article>
+                <p>Cargando productos...</p>
 
             </div>
 
@@ -199,18 +167,30 @@
 
         <!-- BANNER -->
         <section class="banner container">
+
             <div>
+
                 <span>PREPARA TU SETUP</span>
+
                 <h2>EL EQUIPO HACE LA DIFERENCIA</h2>
-                <p>Encuentra todo lo que necesitas en NEXTRIT GAMING.</p>
-                <a href="#catalogo" class="btn-primary">Ver catálogo</a>
+
+                <p>
+                    Encuentra todo lo que necesitas en NEXTRIT GAMING.
+                </p>
+
+                <a href="#catalogo" class="btn-primary">
+                    Ver catálogo
+                </a>
+
             </div>
+
         </section>
 
     </main>
 
     <!-- FOOTER -->
     <footer class="footer">
+
         <div class="container footer-content">
 
             <a href="index.html" class="logo">
@@ -226,6 +206,7 @@
             </p>
 
         </div>
+
     </footer>
 
     <script type="module" src="./js/app.js"></script>
